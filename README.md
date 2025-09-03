@@ -1,84 +1,98 @@
 # Super Agent Platform
 
-用户管理和计费平台 - 简化版
+用户管理和计费平台
 
-## 🚀 快速开始
+## 🚀 快速启动
 
-### 环境要求
-- JDK 17+
-- MySQL 8.0+
-- Maven 3.6+
+### 1. 打包应用
+```bash
+mvn clean package -Drevision=1.0.0
+```
 
-### 数据库配置
+### 2. 创建数据库
 ```sql
--- 创建数据库
 CREATE DATABASE super_agent DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-### 启动应用
-
-**方式1：使用脚本启动**
+### 3. 启动应用
 ```bash
-# Linux/Mac
-./scripts/build.sh
+# 解压部署包
+tar -xzf super-agent-boot-1.0.0.tar.gz
+cd super-agent-boot-1.0.0
 
-# Windows
-scripts\build.bat
+# 启动应用（默认开发环境）
+./bin/startup.sh start
+
+# 指定环境启动
+./bin/startup.sh start dev   # 开发环境
+./bin/startup.sh start test  # 测试环境  
+./bin/startup.sh start prod  # 生产环境
 ```
 
-**方式2：Maven启动**
-```bash
-# 使用默认版本
-mvn spring-boot:run -pl super-agent-boot
-
-# 指定版本
-mvn spring-boot:run -pl super-agent-boot -Drevision=1.0.0-RELEASE
+## 📁 目录结构
+```
+super-agent-boot-1.0.0/
+├── bin/                    # 启动脚本
+│   ├── startup.sh         # Linux/Mac启动脚本
+│   └── startup.bat        # Windows启动脚本
+├── conf/                  # 配置文件
+│   ├── application.yml         # 公共配置
+│   ├── application-dev.yml     # 开发环境
+│   ├── application-test.yml    # 测试环境
+│   └── application-prod.yml    # 生产环境
+├── lib/                   # JAR包
+│   └── super-agent-boot.jar
+└── logs/                  # 日志目录
 ```
 
-### 版本管理
+## 🔧 环境配置
 
-使用 `${revision}` 统一管理版本：
-
+### 开发环境 (dev)
 ```bash
-# 打包指定版本
-mvn clean package -Drevision=1.0.0-RELEASE
+# 自动创建数据库表
+# 启用监控页面和API文档
+# 详细的DEBUG日志
+./bin/startup.sh start dev
+```
 
-# 检查版本更新
-mvn versions:display-dependency-updates
+### 测试环境 (test)
+```bash
+# 需要配置测试数据库
+export DB_USERNAME=test_user
+export DB_PASSWORD=test_pass
+./bin/startup.sh start test
+```
+
+### 生产环境 (prod)
+```bash
+# 必须设置环境变量
+export DB_URL="jdbc:mysql://prod-db:3306/super_agent"
+export DB_USERNAME="app_user"
+export DB_PASSWORD="secure_password"
+./bin/startup.sh start prod
+```
+
+## 📋 管理命令
+```bash
+./bin/startup.sh start [profile]    # 启动
+./bin/startup.sh stop               # 停止
+./bin/startup.sh restart [profile]  # 重启
+./bin/startup.sh status             # 状态
 ```
 
 ## 📖 访问地址
 
-- **应用地址**: http://localhost:8080
-- **API文档**: http://localhost:8080/doc.html
-- **Druid监控**: http://localhost:8080/druid (admin/admin)
+### 开发/测试环境
+- **应用**: http://localhost:8080/super-agent
+- **API文档**: http://localhost:8080/super-agent/doc.html
+- **监控页面**: http://localhost:8080/super-agent/druid (admin/admin)
 
-## 🏗️ 项目结构
+### 生产环境
+- **应用**: http://server:port
+- **API文档**: 默认关闭（可通过环境变量启用）
+- **监控页面**: 已关闭
 
-```
-super-agent/
-├── super-agent-common/      # 公共模块
-├── super-agent-dao/         # 数据访问层
-├── super-agent-service-api/ # 业务接口层
-├── super-agent-service-impl/# 业务实现层
-├── super-agent-web/         # Web接口层
-├── super-agent-schedule/    # 定时任务层
-└── super-agent-boot/        # 启动模块
-```
-
-## 📊 核心功能
-
-- ✅ 用户管理（手机号、昵称、密码）
-- ✅ 积分账户管理
-- ✅ 包月套餐管理
-- ✅ 积分交易记录
-- ✅ 定时任务调度
-
-## 🔧 技术栈
-
-- **Spring Boot 3.2** + **JDK 17**
-- **MyBatis Flex** + **MySQL 8.0**
-- **Druid** 连接池
-- **db-scheduler** 定时任务
-- **Flyway** 数据库版本管理
-- **Knife4j** API文档
+## 🔧 环境要求
+- **JDK**: 11+
+- **MySQL**: 8.0+
+- **内存**: 最少512MB，推荐1GB+
