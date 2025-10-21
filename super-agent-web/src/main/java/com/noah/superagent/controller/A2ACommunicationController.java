@@ -519,10 +519,13 @@ public class A2ACommunicationController {
         log.info("接收到获取任务状态请求，任务ID: {}", taskId);
 
         try {
+
+            String entityCode = UserEntityCodeUtil.getCurrentUserAgentEntityCode();
             // 构建请求URL
             String baseUrl = kunlunProperties.getA2a().getTaskStatus().getUrl();
             String url = UriComponentsBuilder.fromHttpUrl(baseUrl)
                     .queryParam("taskId", taskId)
+                    .queryParam("entityCode", entityCode)
                     .toUriString();
 
             log.info("获取任务状态，请求URL: {}", url);
