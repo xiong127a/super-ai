@@ -3,14 +3,12 @@ super-agent:
     # 全局年付优惠比例
     yearly-discount-rate: 0.17
     
-    # 套餐配置列表（按照前端页面实际展示的内容配置）
+    # 套餐配置列表（国际化版本 - 文案通过key从国际化文件获取）
     subscription-plans:
       # 免费版
       - id: "1"
-        name: "免费版"
         code: "FREE"
-        description: "适合轻度使用的个人用户"
-        # 价格配置（免费版原价为0）
+        # name 和 description 从国际化文件获取: plan.FREE.name, plan.FREE.description
         monthly-original-price: 0
         yearly-original-price: 0
         monthly-discounted-price: 0
@@ -23,173 +21,162 @@ super-agent:
         is-recommended: false
         enabled: true
         features:
-          - text: "每日可获得300新积分"
+          - key: "daily_credits"
             highlight: true
-          - text: "访问聊天"
+          - key: "access_chat"
             highlight: false
-          - text: "公共数字分身（限时体验）"
+          - key: "public_avatar_trial"
             highlight: false
             
       # 基础版
       - id: "2"
-        name: "基础版"
         code: "BASIC"
-        description: "适合中度使用的专业用户"
-        # 价格配置（设置原价，-1表示自动17%优惠计算）
-        monthly-original-price: 39      # 月价原价
-        yearly-original-price: 468      # 年价原价（39*12）
-        monthly-discounted-price: -1    # 月价优惠后（-1=自动17%优惠）
-        yearly-discounted-price: -1     # 年价优惠后（-1=自动17%优惠）
-        monthly-savings: -1             # 月价优惠金额（-1=自动计算）
-        yearly-savings: -1              # 年价优惠金额（-1=自动计算）
-        validity-days: 30   # 月付30天，年付365天（在代码中根据billing-cycle动态计算）
-        daily-refresh-credits: 1900     # 每日刷新积分数量
+        # name 和 description 从国际化文件获取: plan.BASIC.name, plan.BASIC.description
+        monthly-original-price: 39
+        yearly-original-price: 468
+        monthly-discounted-price: -1    # -1=自动17%优惠
+        yearly-discounted-price: -1
+        monthly-savings: -1
+        yearly-savings: -1
+        validity-days: 30
+        daily-refresh-credits: 1900
         sort-order: 2
         is-recommended: true
         enabled: true
         features:
-          - text: "一次性发放1900积分"
+          - key: "initial_credits"
             highlight: false
-          - text: "每日可获得1900新积分"
+          - key: "daily_credits"
             highlight: false
-          - text: "访问聊天"
+          - key: "access_chat"
             highlight: false
-          - text: "公共数字分身"
+          - key: "public_avatar"
             highlight: false
-          - text: "幻灯片制作"
+          - key: "slide_maker"
             highlight: false
-          - text: "网站开发"
+          - key: "web_dev"
             highlight: false
-          - text: "数据分析"
+          - key: "data_analysis"
             highlight: false
-          - text: "图片、视频生成"
+          - key: "media_gen"
             highlight: false
             
       # 高级版
       - id: "3"
-        name: "高级版"
-        code: "PREMIUM" 
-        description: "适合重度使用的企业用户"
-        # 价格配置（设置原价，-1表示自动17%优惠计算）
-        monthly-original-price: 199     # 月价原价
-        yearly-original-price: 2388     # 年价原价（199*12）
-        monthly-discounted-price: -1    # 月价优惠后（-1=自动17%优惠）
-        yearly-discounted-price: -1     # 年价优惠后（-1=自动17%优惠）
-        monthly-savings: -1             # 月价优惠金额（-1=自动计算）
-        yearly-savings: -1              # 年价优惠金额（-1=自动计算）
-        validity-days: 30   # 月付30天，年付365天（在代码中根据billing-cycle动态计算）
-        daily-refresh-credits: 5900     # 每日刷新积分数量
+        code: "PREMIUM"
+        # name 和 description 从国际化文件获取: plan.PREMIUM.name, plan.PREMIUM.description
+        monthly-original-price: 199
+        yearly-original-price: 2388
+        monthly-discounted-price: -1
+        yearly-discounted-price: -1
+        monthly-savings: -1
+        yearly-savings: -1
+        validity-days: 30
+        daily-refresh-credits: 5900
         sort-order: 3
         is-recommended: false
         enabled: true
         features:
-          - text: "一次性发放1900积分"
+          - key: "initial_credits"
             highlight: false
-          - text: "每日可获得5900新积分"
+          - key: "daily_credits"
             highlight: false
-          - text: "访问聊天"
+          - key: "access_chat"
             highlight: false
-          - text: "专属数字分身"
+          - key: "exclusive_avatar"
             highlight: true
-          - text: "幻灯片制作"
+          - key: "slide_maker"
             highlight: false
-          - text: "网站开发"
+          - key: "web_dev"
             highlight: false
-          - text: "数据分析"
+          - key: "data_analysis"
             highlight: false
-          - text: "图片、视频生成"
+          - key: "media_gen"
             highlight: false
-          - text: "本机电脑操控"
+          - key: "pc_control"
             highlight: true
             
       # 购买积分套餐
       - id: "100"
-        name: "购买积分"
         code: "CREDIT_PACK"
-        description: "直接购买永久积分，无订阅期限"
-        # 价格配置（积分包无优惠，原价即最终价）
-        monthly-original-price: 59      # 月价原价
-        yearly-original-price: 59       # 年价原价（一次性购买，无年付概念）
-        monthly-discounted-price: 59    # 月价优惠后（无优惠）
-        yearly-discounted-price: 59     # 年价优惠后（无优惠）
-        monthly-savings: 0              # 月价优惠金额（无优惠）
-        yearly-savings: 0               # 年价优惠金额（无优惠）
-        credits-amount: 10000           # 积分数量
-        validity-days: 0                # 有效期0表示永久有效
+        # name 和 description 从国际化文件获取: plan.CREDIT_PACK.name, plan.CREDIT_PACK.description
+        monthly-original-price: 59
+        yearly-original-price: 59
+        monthly-discounted-price: 59
+        yearly-discounted-price: 59
+        monthly-savings: 0
+        yearly-savings: 0
+        credits-amount: 10000
+        validity-days: 0    # 0表示永久有效
         sort-order: 4
         is-recommended: false
         enabled: true
         features:
-          - text: "约生成10-14个PPT"
+          - key: "ppt_gen"
             highlight: false
-          - text: "约生成7-9个深度研究报告"
+          - key: "report_gen"
             highlight: false
-          - text: "约生成2-4个网站"
+          - key: "website_gen"
             highlight: false
-          - text: "约生成10-14个图片"
+          - key: "image_gen"
             highlight: false
-          - text: "约分析4-7个表格"
+          - key: "table_analysis"
             highlight: false
             
       # 开发者神仙版（测试专用）
       - id: "5"
-        name: "开发者神仙版"
         code: "DEVELOPER_GOD"
-        description: "仅限开发测试使用，拥有近乎无限的权限"
-        # 价格配置（神仙价格）
-        monthly-original-price: 0.01        # 月价原价
-        yearly-original-price: 0.01         # 年价原价（一分钱包年，神仙价格）
-        monthly-discounted-price: 0.01      # 月价优惠后
-        yearly-discounted-price: 0.01       # 年价优惠后
-        monthly-savings: 0                  # 月价优惠金额
-        yearly-savings: 0                   # 年价优惠金额
-        validity-days: 36500                # 有效期100年（基本等于永久）
-        daily-refresh-credits: 999999       # 每日刷新99万积分（接近无限）
-        sort-order: 0                       # 最高优先级显示
-        is-recommended: true                 # 强烈推荐（测试用）
+        # name 和 description 从国际化文件获取: plan.DEVELOPER_GOD.name, plan.DEVELOPER_GOD.description
+        monthly-original-price: 0.01
+        yearly-original-price: 0.01
+        monthly-discounted-price: 0.01
+        yearly-discounted-price: 0.01
+        monthly-savings: 0
+        yearly-savings: 0
+        validity-days: 36500    # 100年
+        daily-refresh-credits: 999999
+        sort-order: 0
+        is-recommended: true
         enabled: true
         features:
-          - text: "🎉 开发者专属福利：一分钱享受神仙待遇"
+          - key: "dev_bonus"
             highlight: true
-          - text: "💰 一次性获得10亿测试积分（永久有效）"
+          - key: "massive_credits"
             highlight: true
-          - text: "🔄 每日自动刷新99万新积分"
+          - key: "daily_refresh"
             highlight: true
-          - text: "🤖 无限制访问所有AI功能"
+          - key: "unlimited_ai"
             highlight: true
-          - text: "👑 专属超级数字分身（神仙版）"
+          - key: "super_avatar"
             highlight: true
-          - text: "🎯 优先调用最强AI模型"
+          - key: "priority_model"
             highlight: true
-          - text: "⚡ 无限制并发请求数量"
+          - key: "unlimited_concurrent"
             highlight: true
-          - text: "🚀 超速响应（优先级MAX）"
+          - key: "super_speed"
             highlight: true
-          - text: "🔧 访问内部调试工具"
+          - key: "debug_tools"
             highlight: true
-          - text: "💻 无限制本机电脑操控"
+          - key: "unlimited_pc"
             highlight: true
-          - text: "📊 无限制数据分析能力"
+          - key: "unlimited_data"
             highlight: true
-          - text: "🎨 无限制图片视频生成"
+          - key: "unlimited_media"
             highlight: true
-          - text: "🌐 无限制网站开发功能"
+          - key: "unlimited_web"
             highlight: true
-          - text: "📈 无限制PPT制作"
+          - key: "unlimited_ppt"
             highlight: true
-          - text: "🔍 访问所有隐藏功能"
+          - key: "hidden_features"
             highlight: true
-          - text: "⭐ 100年超长有效期"
+          - key: "long_validity"
             highlight: true
-          - text: "🛡️ 仅限开发测试环境使用"
+          - key: "dev_only"
             highlight: false
 
   # 积分购买配置（独立于套餐配置）
   credit-purchase:
-    # 积分有效期（0表示永久有效）
     validity-days: 0
-    
-    # 积分包配置列表
     packages:
       - id: "100"
         name: "10000积分"
