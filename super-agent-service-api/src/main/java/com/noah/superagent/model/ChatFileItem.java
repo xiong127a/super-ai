@@ -29,4 +29,9 @@ public class ChatFileItem {
      * 文件URI
      */
     private String uri;
+    
+    /**
+     * 文件类型 (document/image/code/link)
+     */
+    private String fileType;
 }

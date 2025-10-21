@@ -23,6 +23,7 @@ import java.net.URLConnection;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -553,6 +554,9 @@ public class FileRepositoryController {
                                     fileItem.setFileName(pathParts[pathParts.length - 1]);
                                 }
                                 
+                                // 设置文件类型
+                                fileItem.setFileType(determineFileType(fileItem.getFileName(), fileItem.getUri()));
+                                
                                 files.add(fileItem);
                             }
                             
@@ -593,6 +597,9 @@ public class FileRepositoryController {
                                                 }
                                             }
                                             
+                                            // 设置文件类型
+                                            fileItem.setFileType(determineFileType(fileItem.getFileName(), fileItem.getUri()));
+                                            
                                             files.add(fileItem);
                                         }
                                     }
@@ -608,6 +615,66 @@ public class FileRepositoryController {
         }
         
         return files;
+    }
+    
+    /**
+     * 根据文件名和URI确定文件类型
+     * 
+     * @param fileName 文件名
+     * @param uri 文件URI
+     * @return 文件类型 (document/image/code/link)
+     */
+    private String determineFileType(String fileName, String uri) {
+        if (fileName == null && uri == null) {
+            return "link";
+        }
+        
+        if (fileName == null) {
+            // 如果只有URI，根据URI判断是否为链接
+            if (uri != null && (uri.startsWith("http://") || uri.startsWith("https://"))) {
+                return "link";
+            }
+            return "document";
+        }
+        
+        // 获取文件扩展名
+        String extension = "";
+        int lastDotIndex = fileName.lastIndexOf('.');
+        if (lastDotIndex > 0 && lastDotIndex < fileName.length() - 1) {
+            extension = fileName.substring(lastDotIndex + 1).toLowerCase();
+        }
+        
+        // 文档类型
+        Set<String> documentExtensions = Set.of(
+            "pdf", "doc", "docx", "txt", "rtf", "odt", "md", "markdown", 
+            "xls", "xlsx", "ppt", "pptx", "csv"
+        );
+        
+        // 图片类型
+        Set<String> imageExtensions = Set.of(
+            "jpg", "jpeg", "png", "gif", "bmp", "svg", "webp", "tiff"
+        );
+        
+        // 代码文件类型
+        Set<String> codeExtensions = Set.of(
+            "java", "js", "ts", "jsx", "tsx", "html", "css", "scss", "less",
+            "py", "cpp", "c", "h", "hpp", "cs", "go", "php", "rb", "swift",
+            "kt", "kts", "sql", "xml", "json", "yaml", "yml", "sh", "bat",
+            "ps1", "pl", "r", "rs", "dart", "lua", "groovy", "scala"
+        );
+        
+        if (documentExtensions.contains(extension)) {
+            return "document";
+        } else if (imageExtensions.contains(extension)) {
+            return "image";
+        } else if (codeExtensions.contains(extension)) {
+            return "code";
+        } else if (uri != null && (uri.startsWith("http://") || uri.startsWith("https://"))) {
+            return "link";
+        } else {
+            // 默认为文档类型
+            return "document";
+        }
     }
 
     /**
