@@ -572,7 +572,7 @@ public class A2ACommunicationController {
         
         // 自动生成entityCode和abilityCode参数
         String entityCode = UserEntityCodeUtil.getCurrentUserAgentEntityCode();
-        String abilityCode = "18961714392032"; // 写死
+        String abilityCode = kunlunProperties.getAbilityCodes().getDefaultCode();
 
         try {
             // 构建请求URL
